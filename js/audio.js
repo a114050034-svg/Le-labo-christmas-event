@@ -182,7 +182,7 @@ window.HolidayAudio = (function () {
 
       warmFilter = audioCtx.createBiquadFilter();
       warmFilter.type = 'lowpass';
-      warmFilter.frequency.value = 1150;
+      warmFilter.frequency.value = 1800;
       warmFilter.Q.value = 0.5;
 
       // Soft ambient echo for soothing spacious warmth
@@ -194,7 +194,7 @@ window.HolidayAudio = (function () {
 
       const delayFilter = audioCtx.createBiquadFilter();
       delayFilter.type = 'lowpass';
-      delayFilter.frequency.value = 720;
+      delayFilter.frequency.value = 950;
 
       warmFilter.connect(masterGain);
       warmFilter.connect(delayNode);
@@ -204,10 +204,6 @@ window.HolidayAudio = (function () {
       delayFilter.connect(masterGain);
 
       masterGain.connect(audioCtx.destination);
-    }
-
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
     }
 
     return audioCtx;
@@ -258,7 +254,7 @@ window.HolidayAudio = (function () {
       osc.frequency.setValueAtTime(f, now);
 
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(0.045, now + 0.45);
+      g.gain.linearRampToValueAtTime(0.11, now + 0.35);
       g.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
 
       osc.connect(g);
@@ -279,28 +275,57 @@ window.HolidayAudio = (function () {
       playWarmChord(item.chord, durationSec * 2.1);
     }
     if (item.freq) {
-      playSoftNote(item.freq, durationSec, 0.2);
+      playSoftNote(item.freq, durationSec, 0.42);
     }
 
     noteIndex = (noteIndex + 1) % MELODY_SCORE.length;
     stepTimer = setTimeout(scheduleNextStep, durationMs);
   }
 
-  function startSynth() {
-    const ctx = ensureAudioContext();
-    if (!ctx) return;
-
+  function beginSynthPlayback(ctx) {
+    if (!isPlaying) return;
     const cfg = getConfig();
     const now = ctx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.linearRampToValueAtTime(cfg.volume, now + 1.4);
+    masterGain.gain.setValueAtTime(Math.max(0.001, masterGain.gain.value), now);
+    masterGain.gain.linearRampToValueAtTime(cfg.volume, now + 0.5);
+
+    if (stepTimer) clearTimeout(stepTimer);
+    scheduleNextStep();
+  }
+
+  function startSynth() {
+    let ctx = null;
+    try {
+      ctx = ensureAudioContext();
+    } catch (err) {
+      isPlaying = false;
+      notifyUI();
+      return;
+    }
+
+    if (!ctx) {
+      isPlaying = false;
+      notifyUI();
+      return;
+    }
 
     isPlaying = true;
     notifyUI();
 
-    if (stepTimer) clearTimeout(stepTimer);
-    scheduleNextStep();
+    if (ctx.state === 'suspended') {
+      ctx
+        .resume()
+        .then(function () {
+          beginSynthPlayback(ctx);
+        })
+        .catch(function () {
+          isPlaying = false;
+          notifyUI();
+        });
+    } else {
+      beginSynthPlayback(ctx);
+    }
   }
 
   function stopSynth() {
