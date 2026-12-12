@@ -27,8 +27,8 @@ window.HolidayAudio = (function () {
     C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
   };
 
-  // 6/8 拍鋼琴編曲（每小節 6 個八分音符，每個八分音符約 450ms，約 66 BPM）
-  const EIGHTH_MS = 450;
+  // 6/8 拍鋼琴編曲（每小節 6 個八分音符，每個八分音符約 510ms，約 58 BPM 舒緩節奏）
+  const EIGHTH_MS = 510;
 
   // 每個元素為一小節：[右手旋律清單, 左手 6 個八分音符分解和弦]
   // 右手項目：{ beat: 0~5, note: N.xx, len: 拍數, vel?: 力度 }
@@ -179,24 +179,24 @@ window.HolidayAudio = (function () {
       masterGain = audioCtx.createGain();
       masterGain.gain.value = 0.0001;
 
-      // Subtle warm wooden room ambiance (short piano pedal hall reflection)
+      // Subtle warm wooden room ambiance (soft felt-piano pedal reflection)
       roomFilter = audioCtx.createBiquadFilter();
       roomFilter.type = 'lowpass';
-      roomFilter.frequency.value = 2800;
-      roomFilter.Q.value = 0.4;
+      roomFilter.frequency.value = 1150;
+      roomFilter.Q.value = 0.35;
 
       const reverbDelay1 = audioCtx.createDelay(1.0);
-      reverbDelay1.delayTime.value = 0.14;
+      reverbDelay1.delayTime.value = 0.16;
 
       const reverbDelay2 = audioCtx.createDelay(1.0);
-      reverbDelay2.delayTime.value = 0.27;
+      reverbDelay2.delayTime.value = 0.31;
 
       const reverbGain = audioCtx.createGain();
-      reverbGain.gain.value = 0.18;
+      reverbGain.gain.value = 0.22;
 
       const reverbFilter = audioCtx.createBiquadFilter();
       reverbFilter.type = 'lowpass';
-      reverbFilter.frequency.value = 950;
+      reverbFilter.frequency.value = 680;
 
       roomFilter.connect(masterGain);
       roomFilter.connect(reverbDelay1);
@@ -216,46 +216,46 @@ window.HolidayAudio = (function () {
     if (!audioCtx || !roomFilter || !freq) return;
     const now = audioCtx.currentTime;
 
-    // 1. Multi-string piano chorus (two slightly detuned oscillators + warm fundamental)
+    // 1. Muffled Felt-Piano Strings (pure sine body + gentle detuned triangle warmth)
     const oscFund = audioCtx.createOscillator();
     const oscStringA = audioCtx.createOscillator();
     const oscStringB = audioCtx.createOscillator();
 
-    oscFund.type = 'triangle';
+    oscFund.type = 'sine';
     oscFund.frequency.setValueAtTime(freq, now);
 
-    oscStringA.type = 'sawtooth';
+    oscStringA.type = 'triangle';
     oscStringA.frequency.setValueAtTime(freq, now);
-    oscStringA.detune.setValueAtTime(-2.2, now);
+    oscStringA.detune.setValueAtTime(-1.8, now);
 
-    oscStringB.type = 'triangle';
+    oscStringB.type = 'sine';
     oscStringB.frequency.setValueAtTime(freq, now);
-    oscStringB.detune.setValueAtTime(2.2, now);
+    oscStringB.detune.setValueAtTime(1.8, now);
 
     const mixFund = audioCtx.createGain();
-    mixFund.gain.value = 0.55;
+    mixFund.gain.value = 0.68;
 
     const mixStringA = audioCtx.createGain();
-    mixStringA.gain.value = 0.24;
+    mixStringA.gain.value = 0.18;
 
     const mixStringB = audioCtx.createGain();
-    mixStringB.gain.value = 0.35;
+    mixStringB.gain.value = 0.28;
 
-    // 2. Dynamic Hammer-to-String Lowpass Filter (bright on strike, warms as it rings)
+    // 2. Soft Felt-Hammer Dynamic Lowpass (removes sharp metallic edges)
     const keyFilter = audioCtx.createBiquadFilter();
     keyFilter.type = 'lowpass';
-    keyFilter.Q.value = 0.7;
-    const strikeCutoff = Math.min(3400, freq * 5.2);
-    const tailCutoff = Math.max(380, freq * 1.35);
+    keyFilter.Q.value = 0.4;
+    const strikeCutoff = Math.min(1350, freq * 2.6);
+    const tailCutoff = Math.max(240, freq * 1.1);
     keyFilter.frequency.setValueAtTime(strikeCutoff, now);
-    keyFilter.frequency.exponentialRampToValueAtTime(tailCutoff, now + 0.65);
+    keyFilter.frequency.exponentialRampToValueAtTime(tailCutoff, now + 0.7);
 
-    // 3. Natural Piano Two-Stage Amplitude Envelope (7ms hammer attack -> initial settle -> ring out)
+    // 3. Cushioned Felt Envelope (22ms gentle touch -> smooth bloom -> long warm decay)
     const keyGain = audioCtx.createGain();
-    const totalLen = Math.max(1.2, sustainSec);
+    const totalLen = Math.max(1.5, sustainSec);
     keyGain.gain.setValueAtTime(0.0001, now);
-    keyGain.gain.linearRampToValueAtTime(velocity, now + 0.007);
-    keyGain.gain.exponentialRampToValueAtTime(velocity * 0.45, now + 0.19);
+    keyGain.gain.linearRampToValueAtTime(velocity, now + 0.022);
+    keyGain.gain.exponentialRampToValueAtTime(velocity * 0.5, now + 0.28);
     keyGain.gain.exponentialRampToValueAtTime(0.0001, now + totalLen);
 
     oscFund.connect(mixFund);
@@ -286,14 +286,14 @@ window.HolidayAudio = (function () {
 
     // Left-hand gentle piano accompaniment
     if (step.lh) {
-      playPianoKey(step.lh, 0.21, 1.9);
+      playPianoKey(step.lh, 0.14, 2.2);
     }
 
     // Right-hand singing melody
     if (step.rh && step.rh.length) {
       step.rh.forEach(function (hit) {
-        const sustain = Math.max(1.4, (hit.len * EIGHTH_MS) / 1000 * 1.35);
-        playPianoKey(hit.note, hit.vel || 0.46, sustain);
+        const sustain = Math.max(1.6, (hit.len * EIGHTH_MS) / 1000 * 1.45);
+        playPianoKey(hit.note, (hit.vel || 0.45) * 0.72, sustain);
       });
     }
 

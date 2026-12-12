@@ -19,7 +19,7 @@ window.CAMPAIGN_CONFIG = {
     enabledByDefaultOnStart: true,
     // 若品牌有自備授權 MP3 音檔，放進資料夾並填路徑（如 'audio/christmas-bgm.mp3'）；留空則使用內建柔音「平安夜」
     customAudioUrl: '',
-    volume: 0.68
+    volume: 0.46
   }
 };
 
