@@ -28,9 +28,23 @@
         <span class="topbar-sep">/</span>
         <span class="mono-sub">HOLIDAY POP-UP 2026</span>
       </div>
-      <button type="button" id="btn-open-rules" class="rules-trigger" aria-haspopup="dialog">
-        活動完整規則
-      </button>
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="btn-toggle-bgm"
+          class="bgm-toggle"
+          aria-pressed="false"
+          aria-label="切換聖誕背景輕音樂"
+        >
+          <span class="bgm-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="bgm-label" class="bgm-label">SOUND OFF</span>
+        </button>
+        <button type="button" id="btn-open-rules" class="rules-trigger" aria-haspopup="dialog">
+          活動完整規則
+        </button>
+      </div>
     </header>
 
     <!-- =====================================================
@@ -420,6 +434,7 @@
   <!-- Pure-JS QR matrix library (MIT) for zero-CORS Canvas QR generation -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
   <script src="js/card-generator.js"></script>
   <script src="js/app.js"></script>
 </body>

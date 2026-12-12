@@ -72,6 +72,8 @@
     redeemTimestamp: document.getElementById('redeem-timestamp'),
 
     // Modals & Rules
+    btnToggleBgm: document.getElementById('btn-toggle-bgm'),
+    bgmLabel: document.getElementById('bgm-label'),
     btnOpenRules: document.getElementById('btn-open-rules'),
     rulesDates: document.getElementById('rules-dates'),
     rulesLocation: document.getElementById('rules-location'),
@@ -97,7 +99,19 @@
   }
 
   function bindEvents() {
-    els.btnStartQuiz.addEventListener('click', startQuiz);
+    if (window.HolidayAudio) {
+      window.HolidayAudio.onStateChange(syncBgmButtonUI);
+      els.btnToggleBgm.addEventListener('click', function () {
+        window.HolidayAudio.toggle();
+      });
+    }
+
+    els.btnStartQuiz.addEventListener('click', function () {
+      if (window.HolidayAudio) {
+        window.HolidayAudio.startOnFirstInteraction();
+      }
+      startQuiz();
+    });
     els.btnPrevQuestion.addEventListener('click', handlePrevQuestion);
 
     els.nameForm.addEventListener('submit', function (e) {
@@ -512,6 +526,13 @@
       modal.hidden = true;
       document.body.style.overflow = '';
     }
+  }
+
+  function syncBgmButtonUI(playing) {
+    if (!els.btnToggleBgm || !els.bgmLabel) return;
+    els.btnToggleBgm.classList.toggle('is-playing', playing);
+    els.btnToggleBgm.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    els.bgmLabel.textContent = playing ? 'SOUND ON' : 'SOUND OFF';
   }
 
   let toastTimer = null;

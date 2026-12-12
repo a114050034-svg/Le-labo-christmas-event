@@ -10,6 +10,7 @@ Le Labo 聖誕快閃店專屬香氣人格測驗網站（Mobile-First 純前端�
 - `index.html`：主頁面架構（首頁、6 題測驗、英文署名標籤、調香過場、結果與核銷頁、活動規則與圖卡預覽彈窗）
 - `css/styles.css`：Le Labo 實驗室極簡與克制聖誕調性視覺系統
 - `js/data.js`：活動設定、6 題題庫、4 大香氛人格與復古線稿 SVG
+- `js/audio.js`：舒適聖誕輕音樂引擎（內建低通柔音「平安夜」旋律，亦支援於 `js/data.js` 填入品牌授權 `.mp3` 路徑）
 - `js/card-generator.js`：9:16 IG 限動專屬處方籤 PNG 生成器（含動態活動 QR Code）
 - `js/app.js`：測驗計分（Q3 / Q5 加權 1.5x + 決勝規則）、`localStorage` 結果保留與現場人員核銷鎖定機制
 

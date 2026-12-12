@@ -112,6 +112,86 @@ body {
   font-size: 11px;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bgm-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-none);
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.bgm-toggle:hover,
+.bgm-toggle:focus-visible {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+  outline: none;
+}
+
+.bgm-toggle.is-playing {
+  border-color: var(--evergreen);
+  color: var(--evergreen);
+  background-color: rgba(35, 51, 41, 0.06);
+}
+
+.bgm-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.bgm-bars span {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background-color: currentColor;
+  transition: height 150ms ease;
+}
+
+.bgm-bars span:nth-child(2) {
+  height: 7px;
+}
+
+.bgm-bars span:nth-child(3) {
+  height: 5px;
+}
+
+.bgm-toggle.is-playing .bgm-bars span {
+  animation: eqPulse 1.1s ease-in-out infinite alternate;
+}
+
+.bgm-toggle.is-playing .bgm-bars span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.bgm-toggle.is-playing .bgm-bars span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes eqPulse {
+  from {
+    height: 3px;
+  }
+  to {
+    height: 10px;
+  }
+}
+
 .rules-trigger {
   appearance: none;
   background: transparent;

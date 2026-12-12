@@ -13,7 +13,14 @@ window.CAMPAIGN_CONFIG = {
   hours: '[待補每日營業時間]',
   // 留空時會自動抓取目前上線網址生成 QR Code；若有固定短網址亦可直接填入
   qrTargetUrl: '',
-  hashtags: '#LeLabo聖誕瓶安夜 #ANewChapterFromYourOldBottle #LeLabochristmaspopup'
+  hashtags: '#LeLabo聖誕瓶安夜 #ANewChapterFromYourOldBottle #LeLabochristmaspopup',
+  bgm: {
+    // 點擊「開始測驗」時自動淡入聖誕輕音樂（符合手機瀏覽器不自動突襲發聲規範）
+    enabledByDefaultOnStart: true,
+    // 若品牌有自備授權 MP3 音檔，放進資料夾並填路徑（如 'audio/christmas-bgm.mp3'）；留空則使用內建柔音「平安夜」
+    customAudioUrl: '',
+    volume: 0.32
+  }
 };
 
 window.QUESTIONS = [
