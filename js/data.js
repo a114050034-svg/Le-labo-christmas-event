@@ -9,8 +9,8 @@ window.CAMPAIGN_CONFIG = {
   titleEn: 'A NEW CHAPTER FROM YOUR OLD BOTTLE',
   dates: '2026/12/24 (四) – 2026/12/27 (日)',
   // TODO: 待與組員確認後，直接替換以下兩行字串即可
-  location: '[待補快閃店地點]',
-  hours: '[待補每日營業時間]',
+  location: '台北市信義區香堤大道',
+  hours: '平日 11:00–20:00 ／ 假日 11:00–22:00',
   // 留空時會自動抓取目前上線網址生成 QR Code；若有固定短網址亦可直接填入
   qrTargetUrl: '',
   hashtags: '#LeLabo聖誕瓶安夜 #ANewChapterFromYourOldBottle #LeLabochristmaspopup',

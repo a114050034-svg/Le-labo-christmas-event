@@ -401,7 +401,7 @@
     els.resultSecondaryDesc.textContent = persona.secondary.desc;
 
     els.guideStep1.textContent = `出示本畫面，向店員兌換你的【NO. ${persona.number} ${persona.enTitle} 專屬香包】。`;
-    els.guideStep3.textContent = `請店員帶你試聞 ${persona.primary.name} 與 ${persona.secondary.name}，拍照打卡再抽小香、護手霜或最高現折 $500！`;
+    els.guideStep3.textContent = `請店員帶你試聞 ${persona.primary.name} 與 ${persona.secondary.name}，拍照打卡再抽 50ml 全新香水、小香或護手霜！`;
 
     syncRedemptionUI();
   }
